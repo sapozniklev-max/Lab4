@@ -1,3 +1,5 @@
+from itertools import combinations
+
 max_cells = 4*2
 points = 10
 
@@ -25,7 +27,7 @@ points += 10 # очки за антидот
 def tabl_memo(items, max_cells, points):
     table = [[0] * max_cells for _ in range(len(items))]
     for ind_val, value in enumerate(items.values()):
-        print(ind_val, value)
+        # print(ind_val, value)
         for ind_points in range(1, max_cells+1):
             if ind_val == 0:
                 table[ind_val][ind_points-1] = 0 if ind_points < value[1] else value[0]
@@ -63,7 +65,7 @@ chosen.append("d")
 
 print("Взятые предметы:", chosen)
 
-# вывод инвентаря 2x4 (один элемент = одна ячейка)
+
 cells = []
 for key in chosen:
     cells += [key] * items[key][1]
@@ -77,8 +79,10 @@ if total_points > 0:
 else:
     print("Счёт не положительный - решения нет")
 
-# ---------- допзадание ----------
-from itertools import combinations
+
+
+
+#  -------------------------------------------------------------------
 
 def total_for(combo):
     s = 10
@@ -89,8 +93,17 @@ def total_for(combo):
             s -= val[0]
     return s
 
-# случай инвентаря в 7 ячеек
+
 print("\nДопзадание: инвентарь 7 ячеек")
+print("решение 1ым способом:")
+unknown, points_for_7 = tabl_memo(items, max_cells-1, points)
+if points_for_7 <= 0 :
+    print("Решения с положительным счётом для 7 ячеек не существует\n")
+else:
+    print("Решения с положительным счётом для 7 ячеек существует\n")
+
+print("решение 2ым способом:")
+
 found7 = False
 for r in range(0, len(items) + 1):
     for combo in combinations(items.keys(), r):
@@ -104,7 +117,8 @@ for r in range(0, len(items) + 1):
 if not found7:
     print("Решения с положительным счётом для 7 ячеек не существует")
 
-# все комбинации для варианта (8 ячеек) с положительным счётом
+
+
 print("\nВсе комбинации с положительным счётом (8 ячеек):")
 count = 0
 for r in range(0, len(items) + 1):
